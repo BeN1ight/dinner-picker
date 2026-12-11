@@ -2,6 +2,7 @@
   "use strict";
 
   const STORAGE_KEY = "dinner_picker_state_v1";
+  const CATALOG_VERSION = 2;
 
   const DEFAULT_DISHES = [
     {
@@ -193,6 +194,306 @@
       note: "如巴沙鱼、鳕鱼、鲈鱼或三文鱼控制用油",
       isBlocked: false,
       isCustom: false
+    },
+    {
+      id: "dish_020",
+      name: "赛百味火鸡/照烧鸡肉全麦三明治（6寸）",
+      scene: "takeout",
+      calories: 380,
+      tags: ["高蛋白", "快餐", "低脂", "饱腹"],
+      note: "选全麦面包，酱料选黄芥末/醋汁或少蛋黄酱，多加生菜青椒",
+      isBlocked: false,
+      isCustom: false
+    },
+    {
+      id: "dish_021",
+      name: "麻辣烫（清汤/番茄底自选）",
+      scene: "takeout",
+      calories: 490,
+      tags: ["高蛋白", "高蔬菜", "解馋", "饱腹"],
+      note: "优先选牛肉卷/虾仁/鸭血/冻豆腐/魔芋丝/绿叶菜，少麻酱与油炸丸子",
+      isBlocked: false,
+      isCustom: false
+    },
+    {
+      id: "dish_022",
+      name: "海南鸡饭（去皮鸡胸/鸡腿）",
+      scene: "takeout",
+      calories: 510,
+      tags: ["高蛋白", "清淡", "家常饭"],
+      note: "尽量换成白米饭或减半鸡油饭，去皮吃肉，蘸姜葱酱控油",
+      isBlocked: false,
+      isCustom: false
+    },
+    {
+      id: "dish_023",
+      name: "日式照烧鸡排定食（少酱）",
+      scene: "takeout",
+      calories: 540,
+      tags: ["高蛋白", "解馋", "饱腹"],
+      note: "去鸡皮更减脂，照烧汁少淋，搭配味增汤和卷心菜丝",
+      isBlocked: false,
+      isCustom: false
+    },
+    {
+      id: "dish_024",
+      name: "鲜虾云吞面（清汤）",
+      scene: "takeout",
+      calories: 430,
+      tags: ["高蛋白", "汤面", "清淡", "暖胃"],
+      note: "清汤底油脂较低，可额外单点一份白灼生菜或菜心",
+      isBlocked: false,
+      isCustom: false
+    },
+    {
+      id: "dish_025",
+      name: "白切鸡配白灼菜心（半碗饭）",
+      scene: "takeout",
+      calories: 470,
+      tags: ["高蛋白", "清淡", "低脂"],
+      note: "去皮蘸沙姜酱油，少沾热油葱姜蓉，米饭控制在半碗左右",
+      isBlocked: false,
+      isCustom: false
+    },
+    {
+      id: "dish_026",
+      name: "潮汕牛肉粿条汤",
+      scene: "takeout",
+      calories: 480,
+      tags: ["高蛋白", "汤面", "清淡", "暖胃"],
+      note: "选吊龙/嫩肉等瘦部位，少加炸蒜油和沙茶酱，多加生菜",
+      isBlocked: false,
+      isCustom: false
+    },
+    {
+      id: "dish_027",
+      name: "猪肚鸡汤饭 / 菌菇乌鸡汤饭",
+      scene: "takeout",
+      calories: 500,
+      tags: ["高蛋白", "暖胃", "清淡", "饱腹"],
+      note: "撇去汤面浮油，多吃鸡肉与菌菇，主食控制在一小碗",
+      isBlocked: false,
+      isCustom: false
+    },
+    {
+      id: "dish_028",
+      name: "肯德基烤翅/奥尔良烤鸡腿肉沙拉套餐",
+      scene: "takeout",
+      calories: 420,
+      tags: ["高蛋白", "快餐", "解馋"],
+      note: "选烤制而非裹粉油炸，饮品换无糖茶或冰美式",
+      isBlocked: false,
+      isCustom: false
+    },
+    {
+      id: "dish_029",
+      name: "寿喜锅（清汤/少糖底瘦牛肉）",
+      scene: "dining",
+      calories: 580,
+      tags: ["高蛋白", "高蔬菜", "聚餐", "暖胃"],
+      note: "多涮瘦牛肉、嫩豆腐、娃娃菜与金针菇，少喝偏甜汤底",
+      isBlocked: false,
+      isCustom: false
+    },
+    {
+      id: "dish_030",
+      name: "椰子鸡火锅",
+      scene: "dining",
+      calories: 560,
+      tags: ["高蛋白", "清淡", "聚餐", "低脂"],
+      note: "椰青原汤清爽少油，蘸青桔沙姜酱油，配竹荪/菌菇/青菜",
+      isBlocked: false,
+      isCustom: false
+    },
+    {
+      id: "dish_031",
+      name: "日料刺身拼盘 + 烤秋刀鱼/鳗鱼少饭",
+      scene: "dining",
+      calories: 520,
+      tags: ["高蛋白", "低脂", "聚餐", "解馋"],
+      note: "三文鱼/金枪鱼/甜虾优质蛋白丰富，少点蛋黄酱炙烤寿司与天妇罗",
+      isBlocked: false,
+      isCustom: false
+    },
+    {
+      id: "dish_032",
+      name: "酸菜鱼 / 番茄鱼（少油做法）",
+      scene: "dining",
+      calories: 620,
+      tags: ["高蛋白", "解馋", "聚餐"],
+      note: "捞鱼片与配菜吃，少喝表面热油汤，米饭控制半碗以内",
+      isBlocked: false,
+      isCustom: false
+    },
+    {
+      id: "dish_033",
+      name: "铁板/炭烤海鲜（大虾/鱿鱼/生蚝）",
+      scene: "dining",
+      calories: 550,
+      tags: ["高蛋白", "烤制", "聚餐", "解馋"],
+      note: "选蒜蓉少油或清烤海鲜，少刷厚甜酱，搭配烤时蔬增加饱腹感",
+      isBlocked: false,
+      isCustom: false
+    },
+    {
+      id: "dish_034",
+      name: "金枪鱼牛油果全麦波奇碗（Poke Bowl）",
+      scene: "both",
+      calories: 490,
+      tags: ["高蛋白", "均衡碗饭", "低脂", "饱腹"],
+      note: "水浸金枪鱼或生鱼块 + 糙米/生菜 + 毛豆玉米，酱料选油醋汁或柚子醋",
+      isBlocked: false,
+      isCustom: false
+    },
+    {
+      id: "dish_035",
+      name: "手撕鸡丝荞麦凉面",
+      scene: "both",
+      calories: 410,
+      tags: ["高蛋白", "快手", "清淡", "饱腹"],
+      note: "纯荞麦面升糖慢，配手撕鸡胸与黄瓜丝，少放红油辣子",
+      isBlocked: false,
+      isCustom: false
+    },
+    {
+      id: "dish_036",
+      name: "烤南瓜鸡胸温沙拉",
+      scene: "both",
+      calories: 390,
+      tags: ["高蛋白", "低脂", "高纤维", "饱腹"],
+      note: "贝贝南瓜替代精制主食，搭配黑椒鸡胸与羽衣甘蓝/生菜",
+      isBlocked: false,
+      isCustom: false
+    },
+    {
+      id: "dish_037",
+      name: "杂粮饭配卤鸡腿（去皮）与焯水时蔬",
+      scene: "both",
+      calories: 460,
+      tags: ["高蛋白", "家常饭", "饱腹"],
+      note: "去皮卤鸡腿配糙米/藜麦饭，补足绿叶菜更扛饿",
+      isBlocked: false,
+      isCustom: false
+    },
+    {
+      id: "dish_038",
+      name: "黑椒蒜香煎鸡胸肉配口蘑",
+      scene: "homemade",
+      calories: 310,
+      tags: ["高蛋白", "低脂", "快手"],
+      note: "鸡胸切薄片加少量橄榄油煎嫩，口蘑吸汁鲜美且极低卡",
+      isBlocked: false,
+      isCustom: false
+    },
+    {
+      id: "dish_039",
+      name: "冬瓜海带虾皮瘦肉汤",
+      scene: "homemade",
+      calories: 210,
+      tags: ["低卡", "清淡", "暖胃", "快手"],
+      note: "热量很低且利水消肿，适合搭配一份主食或鸡胸肉",
+      isBlocked: false,
+      isCustom: false
+    },
+    {
+      id: "dish_040",
+      name: "芦笋炒鸡柳",
+      scene: "homemade",
+      calories: 290,
+      tags: ["高蛋白", "低脂", "快手", "清淡"],
+      note: "少油快炒，芦笋富含膳食纤维，出锅撒黑胡椒提香",
+      isBlocked: false,
+      isCustom: false
+    },
+    {
+      id: "dish_041",
+      name: "白灼大虾配蘸汁",
+      scene: "homemade",
+      calories: 220,
+      tags: ["高蛋白", "低脂", "低卡", "快手"],
+      note: "几乎零烹调油，配小米辣生抽醋汁，蛋白质密度极高",
+      isBlocked: false,
+      isCustom: false
+    },
+    {
+      id: "dish_042",
+      name: "香菇青菜滑鸡片",
+      scene: "homemade",
+      calories: 330,
+      tags: ["高蛋白", "家常", "清淡"],
+      note: "鸡胸或去皮鸡腿肉用少许淀粉抓匀更嫩滑，少油焖炒",
+      isBlocked: false,
+      isCustom: false
+    },
+    {
+      id: "dish_043",
+      name: "魔芋结炖瘦牛肉",
+      scene: "homemade",
+      calories: 390,
+      tags: ["高蛋白", "低卡", "饱腹", "解馋"],
+      note: "魔芋热量极低且超有饱腹感，炖牛腱或牛腩瘦肉很入味",
+      isBlocked: false,
+      isCustom: false
+    },
+    {
+      id: "dish_044",
+      name: "洋葱黑椒炒瘦牛肉",
+      scene: "homemade",
+      calories: 370,
+      tags: ["高蛋白", "红肉", "解馋", "快手"],
+      note: "选牛里脊切片，少油大火快炒，配半碗杂粮饭或蒸玉米",
+      isBlocked: false,
+      isCustom: false
+    },
+    {
+      id: "dish_045",
+      name: "蒜蓉蒸娃娃菜配粉丝（少油）",
+      scene: "homemade",
+      calories: 190,
+      tags: ["低卡", "清淡", "快手", "高纤维"],
+      note: "用少许蒸鱼豉油替代厚重蒜蓉油，适合作为配菜加餐",
+      isBlocked: false,
+      isCustom: false
+    },
+    {
+      id: "dish_046",
+      name: "韩式泡菜豆腐瘦肉锅",
+      scene: "homemade",
+      calories: 350,
+      tags: ["高蛋白", "解馋", "暖胃", "饱腹"],
+      note: "不放肥牛五花，改用瘦里脊/鸡胸 + 嫩豆腐 + 金针菇，酸辣开胃",
+      isBlocked: false,
+      isCustom: false
+    },
+    {
+      id: "dish_047",
+      name: "西葫芦木耳炒鸡胸",
+      scene: "homemade",
+      calories: 270,
+      tags: ["高蛋白", "低脂", "清淡", "快手"],
+      note: "清爽脆嫩、饱腹感好，控油翻炒即可",
+      isBlocked: false,
+      isCustom: false
+    },
+    {
+      id: "dish_048",
+      name: "空气炸锅无油烤鸡翅根（去皮）配西兰花",
+      scene: "homemade",
+      calories: 340,
+      tags: ["高蛋白", "烤制", "解馋", "快手"],
+      note: "空气炸锅逼出多余油脂，奥尔良或黑椒腌制，外焦里嫩",
+      isBlocked: false,
+      isCustom: false
+    },
+    {
+      id: "dish_049",
+      name: "黑椒烤口蘑酿鸡肉 + 蒸玉米",
+      scene: "homemade",
+      calories: 360,
+      tags: ["高蛋白", "低脂", "饱腹", "解馋"],
+      note: "鸡胸肉糜加黑椒酿入大口蘑空气炸锅烤制，搭配一根蒸玉米当主食",
+      isBlocked: false,
+      isCustom: false
     }
   ];
 
@@ -320,8 +621,13 @@
     return `${y}-${m}-${d}`;
   }
 
+  function normalizeDishName(name) {
+    return String(name || "").trim().toLowerCase();
+  }
+
   function loadState() {
     const fallback = {
+      catalogVersion: CATALOG_VERSION,
       dishes: cloneDefaults(),
       settings: { ...DEFAULT_SETTINGS },
       pickedToday: null
@@ -330,7 +636,8 @@
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return fallback;
       const parsed = JSON.parse(raw);
-      const dishes = Array.isArray(parsed.dishes)
+      const savedVersion = Number(parsed.catalogVersion || 1);
+      let dishes = Array.isArray(parsed.dishes)
         ? parsed.dishes
             .filter((d) => d && typeof d.name === "string" && Number.isFinite(Number(d.calories)))
             .map((d) => ({
@@ -344,6 +651,18 @@
               isCustom: Boolean(d.isCustom)
             }))
         : cloneDefaults();
+
+      let migrated = false;
+      if (savedVersion < CATALOG_VERSION && Array.isArray(parsed.dishes)) {
+        const existingIds = new Set(dishes.map((d) => d.id));
+        const existingNames = new Set(dishes.map((d) => normalizeDishName(d.name)));
+        DEFAULT_DISHES.forEach((d) => {
+          if (!existingIds.has(d.id) && !existingNames.has(normalizeDishName(d.name))) {
+            dishes.push({ ...d, tags: [...d.tags] });
+          }
+        });
+        migrated = true;
+      }
 
       const s = parsed.settings || {};
       const settings = {
@@ -373,7 +692,15 @@
         pickedToday = parsed.pickedToday;
       }
 
-      return { dishes, settings, pickedToday };
+      const loaded = { catalogVersion: CATALOG_VERSION, dishes, settings, pickedToday };
+      if (migrated) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(loaded));
+        } catch (_err) {
+          // 忽略写入异常
+        }
+      }
+      return loaded;
     } catch (_err) {
       return fallback;
     }
@@ -991,7 +1318,9 @@
   });
 
   els.restoreDefaultsBtn.addEventListener("click", () => {
-    openConfirm("确定要恢复默认的 19 道菜品并清空自定义/屏蔽修改吗？", () => {
+    const count = DEFAULT_DISHES.length;
+    openConfirm(`确定要恢复默认的 ${count} 道菜品并清空自定义/屏蔽修改吗？`, () => {
+      state.catalogVersion = CATALOG_VERSION;
       state.dishes = cloneDefaults();
       currentDishId = null;
       state.pickedToday = null;
@@ -1000,7 +1329,7 @@
       els.searchInput.value = "";
       saveState();
       renderAll();
-      showToast("已恢复默认 19 道减脂菜库");
+      showToast(`已恢复默认 ${count} 道减脂菜库`);
     });
   });
 
