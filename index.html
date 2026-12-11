@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#F6F7F4">
+  <title>今晚吃什么 · 晚饭减脂抽签</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- 顶部栏 -->
+    <header class="app-header">
+      <div class="header-top">
+        <div class="brand">
+          <span class="brand-badge" aria-hidden="true">🥗</span>
+          <div>
+            <h1 class="app-title">今晚吃什么</h1>
+            <p class="app-subtitle">稳步减脂期 · 晚饭随机抽签</p>
+          </div>
+        </div>
+        <button type="button" id="openBudgetBtn" class="budget-pill" aria-label="修改晚饭热量预算">
+          <span class="budget-pill-label">晚饭预算</span>
+          <strong id="budgetValueText" class="budget-pill-val">700 kcal</strong>
+          <span class="budget-pill-edit">修改</span>
+        </button>
+      </div>
+      <div class="budget-ref-bar">
+        <span id="budgetRefText">早午固定约 400 kcal · 每日参考 1550–1700 kcal</span>
+      </div>
+    </header>
+
+    <!-- 主内容区 -->
+    <main class="main-content">
+      <!-- Tab 1: 今晚抽签 -->
+      <section id="tabDraw" class="tab-panel active" aria-labelledby="navDrawBtn">
+        <!-- 筛选面板 -->
+        <div class="card filter-card">
+          <div class="filter-group">
+            <div class="filter-label-row">
+              <span class="filter-label">就餐场景</span>
+              <span id="poolCountText" class="pool-count">当前候选池：19 道菜</span>
+            </div>
+            <div class="chip-row" id="sceneChips" role="group" aria-label="就餐场景筛选">
+              <button type="button" class="chip active" data-scene="all">全部</button>
+              <button type="button" class="chip" data-scene="homemade">自制</button>
+              <button type="button" class="chip" data-scene="takeout">外卖/外出</button>
+              <button type="button" class="chip" data-scene="dining">聚餐</button>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <div class="filter-label-row">
+              <span class="filter-label">热量上限</span>
+            </div>
+            <div class="chip-row" id="calorieChips" role="group" aria-label="热量上限筛选">
+              <button type="button" class="chip active" data-max="">不限</button>
+              <button type="button" class="chip" data-max="400">≤ 400 kcal</button>
+              <button type="button" class="chip" data-max="550">≤ 550 kcal</button>
+              <button type="button" class="chip" data-max="700">≤ 700 kcal</button>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <div class="filter-label-row">
+              <span class="filter-label">今晚偏好（可多选）</span>
+              <button type="button" id="clearPrefBtn" class="text-btn hidden">清空偏好</button>
+            </div>
+            <div class="chip-row" id="prefChips" role="group" aria-label="偏好标签筛选">
+              <button type="button" class="chip chip-pref" data-pref="高蛋白">高蛋白</button>
+              <button type="button" class="chip chip-pref" data-pref="快手/省事">快手/省事</button>
+              <button type="button" class="chip chip-pref" data-pref="清淡/低脂">清淡/低脂</button>
+              <button type="button" class="chip chip-pref" data-pref="想吃肉/解馋">想吃肉/解馋</button>
+              <button type="button" class="chip chip-pref" data-pref="饱腹感强">饱腹感强</button>
+            </div>
+          </div>
+
+          <div class="strict-row">
+            <label class="switch-label" for="strictPrefToggle">
+              <span class="switch-texts">
+                <span class="switch-title">仅抽匹配偏好</span>
+                <span id="strictHintText" class="switch-desc">关闭时匹配偏好的菜品权重 ×3</span>
+              </span>
+              <span class="switch-wrap">
+                <input type="checkbox" id="strictPrefToggle" class="switch-input">
+                <span class="switch-slider" aria-hidden="true"></span>
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <!-- 抽签结果展示区 -->
+        <div id="resultArea" class="result-area">
+          <!-- 初始引导态 -->
+          <div id="resultIdle" class="card result-card result-idle">
+            <div class="idle-icon" aria-hidden="true">🎲</div>
+            <h2 class="idle-title">今天晚饭还没想好？</h2>
+            <p class="idle-desc">选好场景与热量要求，点击下方按钮随机抽取一道稳妥减脂餐</p>
+          </div>
+
+          <!-- 滚动动画态 -->
+          <div id="resultRolling" class="card result-card result-rolling hidden" aria-live="polite">
+            <span class="rolling-kicker">正在为你挑选今晚菜单…</span>
+            <div id="rollingDishName" class="rolling-name">麦当劳板烧鸡腿堡</div>
+            <div id="rollingDishKcal" class="rolling-kcal">450 kcal</div>
+          </div>
+
+          <!-- 抽中结果卡片 -->
+          <div id="resultCard" class="card result-card result-filled hidden" aria-live="polite">
+            <div class="result-header">
+              <span id="resultSceneBadge" class="scene-badge">自制</span>
+              <span id="resultBudgetBadge" class="budget-badge ok">符合晚饭预算</span>
+            </div>
+            <h2 id="resultName" class="result-dish-name">菜品名称</h2>
+            <div class="result-kcal-row">
+              <span id="resultKcal" class="result-kcal-num">450</span>
+              <span class="result-kcal-unit">kcal</span>
+              <span id="resultKcalCompare" class="result-kcal-compare"></span>
+            </div>
+            <div id="resultTags" class="tag-list"></div>
+            <p id="resultNote" class="result-note"></p>
+
+            <div class="result-actions">
+              <button type="button" id="chooseThisBtn" class="btn btn-primary btn-block">就吃这个</button>
+              <div class="result-sub-actions">
+                <button type="button" id="rerollBtn" class="btn btn-secondary">换一个</button>
+                <button type="button" id="blockCurrentBtn" class="btn btn-ghost-danger">屏蔽这道菜</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 空状态卡片 -->
+          <div id="resultEmpty" class="card result-card result-empty hidden" aria-live="polite">
+            <div class="idle-icon" aria-hidden="true">🍃</div>
+            <h2 class="idle-title">没有符合条件的菜品</h2>
+            <p class="idle-desc">当前筛选下没有可用菜品，试试取消部分屏蔽或放宽条件</p>
+            <div class="empty-actions">
+              <button type="button" id="resetFilterBtn" class="btn btn-secondary">重置筛选条件</button>
+              <button type="button" id="viewBlockedBtn" class="btn btn-ghost hidden">查看已屏蔽菜品</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 主抽签按钮 -->
+        <div class="draw-cta-wrap">
+          <button type="button" id="drawBtn" class="btn btn-draw">
+            <span id="drawBtnText">抽今晚吃什么</span>
+          </button>
+        </div>
+
+        <!-- 今晚已选定餐食卡片 -->
+        <div id="pickedCard" class="card picked-card hidden">
+          <div class="picked-header">
+            <span class="picked-badge">✅ 今晚已选定</span>
+            <button type="button" id="clearPickedBtn" class="text-btn">重选</button>
+          </div>
+          <div class="picked-body">
+            <div>
+              <div id="pickedName" class="picked-name">菜品名</div>
+              <div id="pickedMeta" class="picked-meta">450 kcal · 自制</div>
+            </div>
+            <div id="pickedDinnerKcal" class="picked-kcal">450 kcal</div>
+          </div>
+          <div id="pickedDailySummary" class="picked-summary"></div>
+        </div>
+      </section>
+
+      <!-- Tab 2: 菜库管理 -->
+      <section id="tabManage" class="tab-panel" aria-labelledby="navManageBtn">
+        <div class="card manage-toolbar">
+          <div class="search-row">
+            <div class="search-box">
+              <span class="search-icon" aria-hidden="true">🔍</span>
+              <input type="search" id="searchInput" class="search-input" placeholder="搜索菜名、标签或减脂备注…" autocomplete="off">
+              <button type="button" id="clearSearchBtn" class="clear-search-btn hidden" aria-label="清空搜索">✕</button>
+            </div>
+            <button type="button" id="openAddModalBtn" class="btn btn-primary btn-add-dish">+ 新增菜品</button>
+          </div>
+
+          <div class="chip-row status-chips" id="statusChips" role="group" aria-label="菜品状态筛选">
+            <button type="button" class="chip active" data-status="all">全部 <span id="countAll" class="chip-count">19</span></button>
+            <button type="button" class="chip" data-status="active">可抽签 <span id="countActive" class="chip-count">19</span></button>
+            <button type="button" class="chip" data-status="blocked">已屏蔽 <span id="countBlocked" class="chip-count">0</span></button>
+          </div>
+        </div>
+
+        <div id="dishList" class="dish-list" aria-live="polite"></div>
+
+        <div id="manageEmpty" class="card empty-manage hidden">
+          <p class="idle-desc">没有找到匹配的菜品，试试更换关键词或新增一道菜。</p>
+        </div>
+
+        <div class="manage-footer">
+          <button type="button" id="restoreDefaultsBtn" class="btn btn-ghost-danger btn-block">恢复默认菜库（19道）</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- 底部固定导航 -->
+    <nav class="bottom-nav" aria-label="主导航">
+      <button type="button" id="navDrawBtn" class="nav-item active" data-tab="draw">
+        <span class="nav-icon" aria-hidden="true">🎲</span>
+        <span class="nav-text">今晚抽签</span>
+      </button>
+      <button type="button" id="navManageBtn" class="nav-item" data-tab="manage">
+        <span class="nav-icon" aria-hidden="true">📋</span>
+        <span class="nav-text">菜库管理 <span id="navBadge" class="nav-badge">19</span></span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- 弹窗：新增 / 编辑菜品 -->
+  <div id="dishModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="dishModalTitle">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3 id="dishModalTitle" class="modal-title">新增菜品</h3>
+        <button type="button" class="modal-close" data-close-modal="dishModal" aria-label="关闭弹窗">✕</button>
+      </div>
+      <form id="dishForm" class="modal-body">
+        <input type="hidden" id="dishIdInput">
+
+        <div class="form-field">
+          <label for="dishNameInput" class="form-label">菜品名称 <span class="req">*</span></label>
+          <input type="text" id="dishNameInput" class="form-input" placeholder="例如：香煎鸡胸肉配芦笋" maxlength="40" required>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-field">
+            <label for="dishSceneInput" class="form-label">场景类型 <span class="req">*</span></label>
+            <select id="dishSceneInput" class="form-input" required>
+              <option value="homemade">自制</option>
+              <option value="takeout">外卖/快餐</option>
+              <option value="dining">外卖/聚餐</option>
+              <option value="both">自制/外卖均可</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="dishKcalInput" class="form-label">估算热量 (kcal) <span class="req">*</span></label>
+            <input type="number" id="dishKcalInput" class="form-input" placeholder="450" min="1" max="3000" inputmode="numeric" required>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <span class="form-label">快捷标签（可多选）</span>
+          <div class="chip-row" id="modalTagChips">
+            <button type="button" class="chip chip-sm" data-tag="高蛋白">高蛋白</button>
+            <button type="button" class="chip chip-sm" data-tag="快手">快手</button>
+            <button type="button" class="chip chip-sm" data-tag="低脂">低脂</button>
+            <button type="button" class="chip chip-sm" data-tag="清淡">清淡</button>
+            <button type="button" class="chip chip-sm" data-tag="低卡">低卡</button>
+            <button type="button" class="chip chip-sm" data-tag="饱腹">饱腹</button>
+            <button type="button" class="chip chip-sm" data-tag="解馋">解馋</button>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="dishCustomTagsInput" class="form-label">自定义标签（用逗号或空格分隔）</label>
+          <input type="text" id="dishCustomTagsInput" class="form-input" placeholder="例如：汤面, 暖胃">
+        </div>
+
+        <div class="form-field">
+          <label for="dishNoteInput" class="form-label">减脂建议 / 备注</label>
+          <textarea id="dishNoteInput" class="form-input form-textarea" rows="2" maxlength="140" placeholder="例如：少放油，酱料单独装"></textarea>
+        </div>
+
+        <p id="dishFormError" class="form-error hidden"></p>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal="dishModal">取消</button>
+          <button type="submit" class="btn btn-primary">保存菜品</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 弹窗：修改晚饭热量预算 -->
+  <div id="budgetModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="budgetModalTitle">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3 id="budgetModalTitle" class="modal-title">设置晚饭热量预算</h3>
+        <button type="button" class="modal-close" data-close-modal="budgetModal" aria-label="关闭弹窗">✕</button>
+      </div>
+      <form id="budgetForm" class="modal-body">
+        <div class="form-field">
+          <span class="form-label">快捷选择晚饭预算 (kcal)</span>
+          <div class="chip-row" id="budgetPresetChips">
+            <button type="button" class="chip chip-sm" data-budget="550">550 kcal</button>
+            <button type="button" class="chip chip-sm" data-budget="650">650 kcal</button>
+            <button type="button" class="chip chip-sm" data-budget="700">700 kcal</button>
+            <button type="button" class="chip chip-sm" data-budget="800">800 kcal</button>
+            <button type="button" class="chip chip-sm" data-budget="900">900 kcal</button>
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div class="form-field">
+            <label for="dinnerBudgetInput" class="form-label">晚饭目标 (kcal)</label>
+            <input type="number" id="dinnerBudgetInput" class="form-input" min="100" max="2000" inputmode="numeric" required>
+          </div>
+          <div class="form-field">
+            <label for="daytimeIntakeInput" class="form-label">早午固定约 (kcal)</label>
+            <input type="number" id="daytimeIntakeInput" class="form-input" min="0" max="2000" inputmode="numeric" required>
+          </div>
+        </div>
+        <p class="form-helper">参考基准：每日约 1550–1700 kcal，工作日早午固定约 385–420 kcal。</p>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal="budgetModal">取消</button>
+          <button type="submit" class="btn btn-primary">保存设置</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 弹窗：二次确认 -->
+  <div id="confirmModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+    <div class="modal-sheet modal-sheet-sm">
+      <div class="modal-header">
+        <h3 id="confirmModalTitle" class="modal-title">确认操作</h3>
+        <button type="button" class="modal-close" data-close-modal="confirmModal" aria-label="关闭弹窗">✕</button>
+      </div>
+      <div class="modal-body">
+        <p id="confirmMessage" class="confirm-msg"></p>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal="confirmModal">取消</button>
+          <button type="button" id="confirmOkBtn" class="btn btn-danger">确认</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast 提示 -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite">
+    <span id="toastText" class="toast-text"></span>
+    <button type="button" id="toastActionBtn" class="toast-action hidden">撤销</button>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
